@@ -101,7 +101,6 @@ nfpms:
         dst: /usr/share/man/man1/{{ .ProjectName }}.1.gz
     dependencies:
       - ffmpeg
-      # - ttyd # not available on debian/rhel repositories
     rpm:
       signature:
         key_file: '{{ if ne (index .Env "GPG_KEY_PATH") "" }}{{ .Env.GPG_KEY_PATH }}{{ else }}{{ end }}'
@@ -120,7 +119,6 @@ brews:
       token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
     dependencies:
       - name: ffmpeg
-      - name: ttyd
     install: |-
       bin.install "{{ with .Var.binary_name }}{{ . }}{{ else }}{{ .ProjectName }}{{ end }}"
       bash_completion.install "completions/{{ .ProjectName }}.bash" => "{{ .ProjectName }}"
@@ -142,9 +140,6 @@ nix:
     path: pkgs/{{.ProjectName}}/default.nix
     dependencies:
       - ffmpeg
-      - ttyd
-      - name: chromium
-        os: linux
     extra_install: |-
       installManPage ./manpages/{{.ProjectName}}.1.gz
       installShellCompletion ./completions/*
@@ -172,7 +167,6 @@ aurs:
     git_url: "ssh://aur@aur.archlinux.org/{{ with .Var.aur_project_name }}{{ . }}{{ else }}{{ .ProjectName }}{{ end }}-bin.git"
     depends:
       - ffmpeg
-      - ttyd
     package: |-
       cd "${srcdir}/{{ .ProjectName }}_${pkgver}_Linux_${CARCH}"
       # bin
